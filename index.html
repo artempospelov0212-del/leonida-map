@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <title>LEONIDA MAP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">GTA VI COMMUNITY MAP</div>
+        <h1>LEONIDA <span>MAP</span></h1>
+      </div>
+      <button class="avatar" id="profileBtn" aria-label="Профиль">P</button>
+    </header>
+
+    <label class="search-wrap">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Найти место..." autocomplete="off">
+    </label>
+
+    <nav class="chips" id="categoryBar" aria-label="Категории">
+      <button class="chip active" data-category="all">Все</button>
+      <button class="chip" data-category="garage">Гаражи</button>
+      <button class="chip" data-category="gas">Заправки</button>
+      <button class="chip" data-category="shop">Магазины</button>
+      <button class="chip" data-category="collectible">Коллекции</button>
+      <button class="chip" data-category="spot">Интересное</button>
+    </nav>
+
+    <main>
+      <section class="map-panel" aria-label="Демонстрационная карта">
+        <div class="map-grid"></div>
+        <div class="map-water"></div>
+        <div class="map-road road-a"></div>
+        <div class="map-road road-b"></div>
+        <div class="map-road road-c"></div>
+        <div class="map-label label-city">VICE CITY</div>
+        <div class="map-label label-bay">OCEAN</div>
+        <div class="map-label label-north">LEONIDA</div>
+        <div id="markers" class="markers"></div>
+        <div class="map-note">ДЕМО-КАРТА · ТЕСТОВЫЕ МЕТКИ</div>
+        <div class="map-controls">
+          <button id="zoomIn" aria-label="Приблизить">＋</button>
+          <button id="zoomOut" aria-label="Отдалить">−</button>
+          <button id="resetMap" aria-label="Сбросить карту">↺</button>
+        </div>
+      </section>
+
+      <section class="details" id="details">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">ИССЛЕДУЙ МИР</div>
+            <h2>Места на карте</h2>
+          </div>
+          <div class="counter" id="progressCounter">0 / 6 найдено</div>
+        </div>
+        <div id="placeList" class="place-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-tab="map"><span>⌖</span>Карта</button>
+      <button class="nav-item" data-tab="favorites"><span>♡</span>Избранное</button>
+      <button class="nav-item" data-tab="progress"><span>◈</span>Прогресс</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <article class="modal">
+      <button class="close-btn" id="closeModal">×</button>
+      <div class="eyebrow" id="modalCategory">ЛОКАЦИЯ</div>
+      <h2 id="modalTitle">Название</h2>
+      <p id="modalDescription"></p>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="favoriteBtn">♡ В избранное</button>
+        <button class="primary-btn" id="foundBtn">Отметить найденным</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
